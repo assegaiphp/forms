@@ -2,4 +2,5 @@
 .vscode
 /.dev/
 /vendor/
+/tools/latest-php-tests/vendor/
 /tests/Unit/src_test/assegai.json
