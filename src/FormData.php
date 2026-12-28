@@ -58,8 +58,14 @@ class FormData implements FormDataInterface
   }
 
   /**
-   * @inheritDoc
+   * Returns each key with all of its values.
    */
+  public function getEntries(): array
+  {
+    return $this->entries();
+  }
+
+  /** @deprecated Use getEntries() instead. Scheduled for removal in Assegai Forms 0.13.0. */
   public function entries(): array
   {
     return $this->data;
@@ -101,8 +107,14 @@ class FormData implements FormDataInterface
   }
 
   /**
-   * @inheritDoc
+   * Returns the keys in field order.
    */
+  public function getKeys(): array
+  {
+    return $this->keys();
+  }
+
+  /** @deprecated Use getKeys() instead. Scheduled for removal in Assegai Forms 0.13.0. */
   public function keys(): array
   {
     return array_keys($this->data);
@@ -122,8 +134,14 @@ class FormData implements FormDataInterface
   }
 
   /**
-   * @inheritDoc
+   * Returns the first value of each field, in key order.
    */
+  public function getValues(): array
+  {
+    return $this->values();
+  }
+
+  /** @deprecated Use getValues() instead. Scheduled for removal in Assegai Forms 0.13.0. */
   public function values(): array
   {
     $values = [];
@@ -146,7 +164,7 @@ class FormData implements FormDataInterface
    */
   public function toArray(array $propertyMap = []): array
   {
-    $array = array_combine($this->keys(), $this->values()) ?: [];
+    $array = array_combine($this->getKeys(), $this->getValues()) ?: [];
 
     if (empty($propertyMap))
     {

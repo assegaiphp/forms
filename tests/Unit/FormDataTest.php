@@ -1,5 +1,6 @@
 <?php
 
+use Assegai\Forms\Enumerations\HttpMethod;
 use Assegai\Forms\Exceptions\FormException;
 use Assegai\Forms\FormData;
 use Assegai\Tests\Forms\Mocks\MockEntityDto;
@@ -22,7 +23,7 @@ it('can get a list of all the entries in the form data', function () {
     $formData->append('name', 'value');
     $formData->append('name', 'value2');
     $formData->append('name2', 'value3');
-    $entries = $formData->entries();
+    $entries = $formData->getEntries();
     expect(count($entries))->toBe(2);
 });
 
@@ -59,7 +60,7 @@ it('can get a list of all the values in the form data.', function () {
     $formData->set('name', 'value');
     $formData->set('name2', 'value2');
     $formData->set('name2', 'value3');
-    $values = $formData->values();
+    $values = $formData->getValues();
     expect(count($values))->toBe(2);
 });
 
@@ -123,4 +124,36 @@ it('can get the form data as an object of a specific type', /** @throws Exceptio
         ->and($object->lastName)->toBe($lastName)
         ->and($object->email)->toBe($email)
         ->and($object->country)->toBe($country);
+});
+
+it('keeps all field entries and returns the first value for each key through both APIs', function () {
+    $formData = new FormData(['color' => 'blue', 'count' => 0]);
+    $formData->append('color', 'green');
+
+    expect($formData->getEntries())->toBe(['color' => ['blue', 'green'], 'count' => [0]])
+        ->and($formData->getKeys())->toBe(['color', 'count'])
+        ->and($formData->getValues())->toBe(['blue', 0])
+        ->and($formData->entries())->toBe($formData->getEntries())
+        ->and($formData->keys())->toBe($formData->getKeys())
+        ->and($formData->values())->toBe($formData->getValues());
+});
+
+it('keeps legacy form data overrides when reading and mapping fields', function () {
+    $formData = new class extends FormData {
+        public function entries(): array { return ['title' => ['Welcome']]; }
+        public function keys(): array { return ['title']; }
+        public function values(): array { return ['Welcome']; }
+    };
+
+    expect($formData->getEntries())->toBe(['title' => ['Welcome']])
+        ->and($formData->getKeys())->toBe(['title'])
+        ->and($formData->getValues())->toBe(['Welcome'])
+        ->and($formData->toArray(['title' => 'heading']))->toBe(['heading' => 'Welcome']);
+});
+
+it('keeps the HTTP method descriptions available under both names', function () {
+    expect(HttpMethod::POST->getDescription())->toBe('POST (create)');
+    foreach (HttpMethod::cases() as $method) {
+        expect($method->description())->toBe($method->getDescription());
+    }
 });
