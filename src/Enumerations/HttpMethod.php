@@ -22,7 +22,7 @@ enum HttpMethod: string
    *
    * @return string
    */
-  public function description(): string
+  public function getDescription(): string
   {
     return match ($this) {
       self::GET => 'GET (read)',
@@ -35,5 +35,11 @@ enum HttpMethod: string
       self::CONNECT => 'CONNECT (read)',
       self::TRACE => 'TRACE (read)',
     };
+  }
+
+  /** @deprecated Use getDescription() instead. Scheduled for removal in Assegai Forms 0.13.0. */
+  public function description(): string
+  {
+    return $this->getDescription();
   }
 }

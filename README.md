@@ -151,6 +151,17 @@ $form = new Form(selector: '.form-class1.form-class2');
 $form = new Form(selector: '/submit-form');
 ```
 For framework integration guidance, see the [AssegaiPHP guide](https://assegaiphp.com/guide).
+## Updating method calls
+
+Use `FormData::getEntries()` for all values grouped by field, `getKeys()` for
+field names and `getValues()` for the first value of each field. Use
+`HttpMethod::getDescription()` for the HTTP method description.
+
+The old `entries()`, `keys()`, `values()` and `description()` methods are
+deprecated. They remain available through 0.12.x and are scheduled for removal
+in 0.13.0. Update calls by hand. Custom `FormDataInterface` implementations
+can add the new getters before upgrading to 0.13.0.
+
 ## Contributing
 We welcome contributions from the community! If you'd like to contribute to the AssegaiPHP Forms Library, please follow our [Contribution Guidelines](CONTRIBUTING.md).
 ## License

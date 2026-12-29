@@ -2,8 +2,8 @@
 
 namespace Assegai\Forms\Interfaces;
 
-use Assegai\Collections\ItemList;
 use Assegai\Forms\Exceptions\FormException;
+use Assegai\Forms\FormData;
 
 /**
  * Interface FormDataInterface. Represents a form data object.
@@ -31,6 +31,7 @@ interface FormDataInterface
    * Gets a list of all the entries in the form data.
    *
    * @return array The list of entries.
+   * @deprecated Use FormData::getEntries() instead. Scheduled for removal in Assegai Forms 0.13.0.
    */
   public function entries(): array;
 
@@ -62,6 +63,7 @@ interface FormDataInterface
    * Returns a list of all the keys in the form data.
    *
    * @return array The list of keys.
+   * @deprecated Use FormData::getKeys() instead. Scheduled for removal in Assegai Forms 0.13.0.
    */
   public function keys(): array;
 
@@ -78,6 +80,7 @@ interface FormDataInterface
    * Returns a list of all the values in the form data.
    *
    * @return array The list of values.
+   * @deprecated Use FormData::getValues() instead. Scheduled for removal in Assegai Forms 0.13.0.
    */
   public function values(): array;
 
