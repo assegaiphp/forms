@@ -21,6 +21,7 @@ class FormDecoder implements FormDecoderInterface
 
   /**
    * @inheritDoc
+   * @return FormData
    */
   public function decode(string $form): FormDataInterface
   {
