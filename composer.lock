@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "680e1ea86b985620e574fb13b7308b40",
+    "content-hash": "69ba46d0fea468e3cdea7631094e4226",
     "packages": [
         {
             "name": "arubacao/tld-checker",
@@ -165,21 +165,21 @@
         },
         {
             "name": "assegaiphp/validation",
-            "version": "0.10.0",
+            "version": "0.11.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/assegaiphp/validation.git",
-                "reference": "53a5117afa9aefa3116f630fb15aee98fe0e6fc0"
+                "reference": "932c72b43c15e8fed87207062373910d5e5d87a6"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/assegaiphp/validation/zipball/53a5117afa9aefa3116f630fb15aee98fe0e6fc0",
-                "reference": "53a5117afa9aefa3116f630fb15aee98fe0e6fc0",
+                "url": "https://api.github.com/repos/assegaiphp/validation/zipball/932c72b43c15e8fed87207062373910d5e5d87a6",
+                "reference": "932c72b43c15e8fed87207062373910d5e5d87a6",
                 "shasum": ""
             },
             "require": {
                 "arubacao/tld-checker": "^1.2",
-                "giggsey/libphonenumber-for-php": "^8.13",
+                "giggsey/libphonenumber-for-php": "^8.13.55.1 || ^9.0.46",
                 "php": ">=8.4"
             },
             "require-dev": {
@@ -203,12 +203,12 @@
                     "email": "amasiye313@gmail.com"
                 }
             ],
-            "description": "Introducing the AssegaiPHP Validation package, the ultimate tool for ensuring the integrity and accuracy of your application's data. With this package, you can easily implement validation rules for incoming data, whether it be from a form submission, API request, or any other source. The package utilizes a simple, yet powerful syntax that allows you to specify a wide range of validation rules with ease. Additionally, the package integrates seamlessly with the AssegaiPHP framework, making it an essential addition to any AssegaiPHP project. With this package, you'll have peace of mind knowing that your application is receiving clean and accurate data every time.",
+            "description": "Rule- and attribute-based validation for PHP values and AssegaiPHP DTOs.",
             "support": {
                 "issues": "https://github.com/assegaiphp/validation/issues",
-                "source": "https://github.com/assegaiphp/validation/tree/0.10.0"
+                "source": "https://github.com/assegaiphp/validation/tree/0.11.1"
             },
-            "time": "2026-08-24T13:28:53+00:00"
+            "time": "2026-12-27T21:48:37+00:00"
         },
         {
             "name": "atatusoft-ltd/plural",
@@ -258,16 +258,16 @@
         },
         {
             "name": "giggsey/libphonenumber-for-php",
-            "version": "8.13.55",
+            "version": "8.13.55.1",
             "source": {
                 "type": "git",
                 "url": "https://github.com/giggsey/libphonenumber-for-php.git",
-                "reference": "6e28b3d53cf96d7f41c83d9b80b6021ecbd00537"
+                "reference": "28b7d8a0321b268c425473a1ff7f70184431dce3"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/6e28b3d53cf96d7f41c83d9b80b6021ecbd00537",
-                "reference": "6e28b3d53cf96d7f41c83d9b80b6021ecbd00537",
+                "url": "https://api.github.com/repos/giggsey/libphonenumber-for-php/zipball/28b7d8a0321b268c425473a1ff7f70184431dce3",
+                "reference": "28b7d8a0321b268c425473a1ff7f70184431dce3",
                 "shasum": ""
             },
             "require": {
@@ -331,7 +331,7 @@
                 "issues": "https://github.com/giggsey/libphonenumber-for-php/issues",
                 "source": "https://github.com/giggsey/libphonenumber-for-php"
             },
-            "time": "2025-02-14T08:14:08+00:00"
+            "time": "2026-12-23T10:20:31+00:00"
         },
         {
             "name": "giggsey/locale",
